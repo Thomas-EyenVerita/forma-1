@@ -1,0 +1,143 @@
+:root{
+--bg:#0f0b08; /* deep near-black for warm contrast */
+--card:#1b1512;
+--accent:#caa16b; /* warm caramel */
+--muted:#bfb5ad;
+--glass: rgba(255,255,255,0.04);
+--radius:14px;
+--max-width:1100px;
+}
+
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0;
+font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+background:var(--bg);
+color:var(--muted);
+-webkit-font-smoothing:antialiased;
+}
+
+
+.container{max-width:var(--max-width);margin:0 auto;padding:3rem 1.5rem}
+.section{padding:3.25rem 0}
+.section-title{font-family:'Playfair Display', serif;color:white;font-size:2rem;margin:0 0 0.3rem}
+.section-sub{margin:0 0 1.5rem;color:var(--muted)}
+
+
+/* HERO */
+.hero{
+min-height:30vh;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+color:var(--muted);
+background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=80');
+background-size:cover;
+background-position:center center;
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,8,6,0.45), rgba(11,8,6,0.6))}
+.hero-content{position:relative;text-align:center;padding:2rem;border-radius:16px;backdrop-filter:blur(4px)}
+.hero h1{font-family:'Playfair Display', serif;font-size:3rem;margin:0;color:white}
+.hero h1 span{color:var(--accent)}
+.tagline{margin:0.6rem 0 1.2rem;font-size:1.05rem;color:var(--muted)}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--accent), #b98f56);color:#111;padding:0.8rem 1.3rem;border-radius:12px;text-decoration:none;font-weight:600}
+
+
+/* ACCORDION / MENU */
+.accordion{display:grid;gap:1rem}
+.card{
+background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+border-radius:var(--radius);
+padding:1rem;
+box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
+.card-header{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:0.4rem 0}
+.card-header h3{margin:0;font-size:1.05rem;color:#fff}
+.card-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease;padding-top:0}
+.card-body.open{padding-top:0.75rem}
+.menu-item{display:flex;justify-content:space-between;gap:1rem;padding:0.6rem 0;border-top:1px dashed rgba(255,255,255,0.03)}
+.menu-item:first-of-type{border-top:0}
+.menu-item .meta{display:flex;flex-direction:column}
+.menu-item .name{color:#fff;font-weight:600}
+.menu-item .desc{font-size:0.92rem;color:var(--muted)}
+.menu-item .price{min-width:72px;text-align:right;color:var(--accent);font-weight:700}
+
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.about-grid h3{color:#fff}
+
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.contact-form{display:flex;flex-direction:column;gap:0.6rem}
+.contact-form label{font-size:0.95rem;color:var(--muted);display:flex;flex-direction:column;gap:0.35rem}
+.contact-form input, .contact-form textarea{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:0.7rem;border-radius:8px;color:var(--muted)}
+.form-message{margin-top:0.6rem}
+.map-wrapper iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:12px}
+
+@media (max-width: 800px) {
+  .hero {
+    background-position: center;
+    min-height: 70vh;
+  }
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+  .tagline {
+    font-size: 0.95rem;
+  }
+  .btn {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9rem;
+  }
+  .menu-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .menu-item .price {
+    align-self: flex-end;
+  }
+  .card {
+      padding: 0.6rem 1rem; /* ← agrega separación en los bordes */
+  }
+  .card-header {
+    padding: 0.6rem 0;
+  }
+  .chev {
+    font-size: 1.4rem;
+    transition: transform 0.3s ease;
+  }
+  .chev.rotated {
+    transform: rotate(90deg);
+  }
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  iframe {
+    height: 280px;
+  }
+  .section-title,
+  .section-sub {
+    text-align: center;
+    margin: 0 auto 1.5rem;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 900px) {
+  .section-title,
+  .section-sub {
+    text-align: center;
+    margin: 0 auto 1.5rem;
+    max-width: 90%;
+  }
+  .card {
+    padding: 1.2rem;
+  }
+}

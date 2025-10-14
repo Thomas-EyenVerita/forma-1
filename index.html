@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cafetería La Taza — Moderno & Cálido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Header / Hero -->
+<header class="hero">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1>Cafetería <span>La Taza</span></h1>
+<p class="tagline">Momentos auténticos, café con alma.</p>
+</div>
+</header>
+
+
+<main>
+<!-- Menú interactivo -->
+<section id="menu" class="section container">
+<h2 class="section-title">Nuestro Menú</h2>
+<p class="section-sub">Seleccioná una categoría para ver los productos.</p>
+
+
+<div class="accordion" id="menuAccordion">
+<!-- Las categorías y productos se generan desde script.js -->
+</div>
+</section>
+
+
+
+
+
+<!-- Contacto -->
+<section id="contacto" class="section container contact">
+<h2 class="section-title">Contacto</h2>
+<div class="contact-grid">
+<form id="contactForm" class="contact-form">
+<label>Nombre <input type="text" name="name" id="name" required></label>
+<label>Email <input type="email" name="email" id="email" required></label>
+<label>Mensaje <textarea name="message" id="message" rows="5" required></textarea></label>
+<button type="submit" class="btn">Enviar mensaje</button>
+<p id="formMessage" class="form-message" aria-live="polite"></p>
+</form>
+
+
+<div class="map-wrapper">
+<!-- Reemplazá el src del iframe por tu ubicación real o usa Google Maps Embed API si querés más control -->
+<iframe
+title="Ubicación La Taza"
+src="https://www.google.com/maps?q=Buenos+Aires+Argentina&output=embed"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+</section>
+</main>
+
+
+<footer class="site-footer">
+<div class="container footer-grid">
+<p>© <span id="year"></span> Cafetería La Taza — Todos los derechos reservados</p>
+<nav>
+<a href="#menu">Menú</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#contacto">Contacto</a>
+</nav>
+</div>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
